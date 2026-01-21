@@ -72,10 +72,10 @@ const INTRO_CONTENT = (
 
 export const PLAN_1: PlanData = {
   id: 'plan1',
-  name: 'Wersja 1',
-  shortName: 'Wersja 1',
+  name: 'Górski wypad z Gawło - wersja 1',
+  shortName: 'Górski wypad z Gawło - wersja 1',
   welcome: {
-    title: 'Wersja 1',
+    title: 'Górski wypad z Gawło - wersja 1',
     imageUrl: 'https://peakvisor.com/photo/HD/Tatra-National-Park-winter-dawn-mountains-beautiful-landscape-mountain-1256240272.jpg',
     description: INTRO_CONTENT,
     bullets: (
@@ -174,7 +174,7 @@ export const PLAN_1: PlanData = {
               </ul>
             </li>
             <li className="pl-2">
-              <strong className="text-slate-900 text-lg block"><Link href="http://goralskatradycja.pl/">Góralska Tradycja</Link></strong>
+              <strong className="text-slate-900 text-lg block"><Link href="https://goralskatradycja.pl/">Góralska Tradycja</Link></strong>
               <p className="text-slate-600">Elegancja w stylu zakopiańskim (rodzina Bachledów). Bardzo uroczysta atmosfera.</p>
             </li>
           </ol>
@@ -225,10 +225,10 @@ export const PLAN_1: PlanData = {
 
 export const PLAN_2: PlanData = {
   id: 'plan2',
-  name: 'Wersja 2',
-  shortName: 'Wersja 2',
+  name: 'Górski wypad z Gawło - wersja 2',
+  shortName: 'Górski wypad z Gawło - wersja 2',
   welcome: {
-    title: 'Wersja 2',
+    title: 'Górski wypad z Gawło - wersja 2',
     imageUrl: 'https://static.wixstatic.com/media/b9ecac_bbd2f27aeb2f4dd389b39f512c898a6e~mv2.jpg/v1/fill/w_1480,h_986,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/b9ecac_bbd2f27aeb2f4dd389b39f512c898a6e~mv2.jpg',
     description: INTRO_CONTENT,
     bullets: (

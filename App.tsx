@@ -18,7 +18,6 @@ const App = () => {
   const [activeTab, setActiveTab] = useState<Tab>(Tab.WELCOME);
   const [activeDayIndex, setActiveDayIndex] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const pdfContentRef = useRef<HTMLDivElement>(null);
 
   const activePlan: PlanData = activePlanId === PLAN_1.id ? PLAN_1 : PLAN_2;
@@ -29,37 +28,13 @@ const App = () => {
   }, [activeTab, activePlanId]);
 
   const handleDownload = () => {
-    if (!pdfContentRef.current || isGeneratingPdf) return;
-    
-    setIsGeneratingPdf(true);
-    const element = pdfContentRef.current;
-    
-    const opt = {
-      margin: [10, 10, 10, 10], // top, left, bottom, right
-      filename: 'Zakopane_Trip_Plan_Full.pdf',
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true, letterRendering: true }, 
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-    };
-
-    const html2pdf = (window as any).html2pdf;
-    
-    if (html2pdf) {
-      // Small delay to ensure render
-      setTimeout(() => {
-        html2pdf().from(element).set(opt).save().then(() => {
-          setIsGeneratingPdf(false);
-        }).catch((err: any) => {
-          console.error("PDF Generation failed", err);
-          setIsGeneratingPdf(false);
-          alert("Wystąpił błąd podczas generowania PDF. Spróbuj ponownie.");
-        });
-      }, 100);
-    } else {
-      alert("Biblioteka PDF nie została załadowana. Sprawdź połączenie z internetem.");
-      setIsGeneratingPdf(false);
-    }
+    // Bezpośrednie pobieranie pliku PDF z projektu
+    const link = document.createElement('a');
+    link.href = './Plan Wyjazdu Zakopane.pdf';
+    link.download = 'Plan Wyjazdu Zakopane.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   const NavButton = ({ tab, icon: Icon, label }: { tab: Tab; icon: any; label: string }) => (
@@ -164,7 +139,6 @@ const App = () => {
           <div className="animate-in slide-in-from-bottom-4 duration-500 max-w-2xl mx-auto">
             <SectionTitle>Plan Dnia</SectionTitle>
             
-            {/* Day Switcher - UPDATED: using grid for 2 days to fit mobile screen */}
             <div className="grid grid-cols-2 gap-3 mb-8">
               {activePlan.days.map((day, index) => (
                 <button
@@ -238,16 +212,9 @@ const App = () => {
               <Button 
                 onClick={handleDownload}
                 primary
-                className={`w-full py-4 text-lg justify-center shadow-lg shadow-blue-300 ${isGeneratingPdf ? 'opacity-70 cursor-wait' : ''}`}
+                className={`w-full py-4 text-lg justify-center shadow-lg shadow-blue-300`}
               >
-                {isGeneratingPdf ? (
-                   <span className="flex items-center">
-                     <span className="animate-spin mr-2 h-5 w-5 border-2 border-white border-t-transparent rounded-full"></span>
-                     Generowanie...
-                   </span>
-                ) : (
-                   'Generuj PDF'
-                )}
+                'Pobierz PDF'
               </Button>
             </div>
           </div>
@@ -290,41 +257,37 @@ const App = () => {
           </div>
       </div>
 
-      {/* Hidden Container for PDF Generation - UPDATED to be visible to html2canvas but hidden from view */}
+      {/* Hidden Container for PDF content - simplified as it's not used for direct generation anymore but kept for structure */}
       <div 
         ref={pdfContentRef} 
         style={{ 
           position: 'absolute', 
           top: '-10000px', 
           left: 0,
-          width: '794px', // A4 width at 96 DPI
+          width: '794px', 
           backgroundColor: 'white',
           padding: '40px',
-          color: '#0f172a' // slate-900
+          color: '#0f172a' 
         }}
       >
         <div className="text-center mb-10 pb-10 border-b-2 border-slate-100">
           <h1 className="text-5xl font-extrabold text-blue-900 mb-4">Zakopane Trip Planner</h1>
-          <p className="text-xl text-slate-500">Kompletny przewodnik: Wersja 1 i Wersja 2</p>
+          <p className="text-xl text-slate-500">Kompletny przewodnik: Górski wypad z Gawło - wersja 1 i Górski wypad z Gawło - wersja 2</p>
           <p className="text-sm text-slate-400 mt-2">Wygenerowano: {new Date().toLocaleDateString('pl-PL')}</p>
         </div>
 
         {[PLAN_1, PLAN_2].map((plan, index) => (
           <div key={plan.id} className="mb-12">
-            {index > 0 && <div className="html2pdf__page-break" style={{ height: '40px' }}></div>}
-            
             <div className="bg-blue-600 text-white p-8 rounded-xl mb-8 -mx-4 shadow-sm">
                <h2 className="text-4xl font-extrabold mb-2">{plan.name}</h2>
                <p className="text-blue-100 text-xl">{plan.welcome.title}</p>
             </div>
-
             <div className="mb-10">
               <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-blue-100 pb-2 uppercase tracking-wide">Wstęp</h3>
               <div className="prose prose-sm max-w-none text-slate-700 leading-relaxed">
                  {plan.welcome.description}
               </div>
             </div>
-
             <div className="mb-10">
               <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-blue-100 pb-2 uppercase tracking-wide">Plan Dnia</h3>
               {plan.days.map((day, i) => (
@@ -339,22 +302,6 @@ const App = () => {
                  </div>
               ))}
             </div>
-
-            <div className="mb-10 break-inside-avoid">
-               <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-blue-100 pb-2 uppercase tracking-wide">{plan.food.title}</h3>
-               <div className="prose prose-sm max-w-none">
-                  {plan.food.content}
-               </div>
-            </div>
-
-            <div className="break-inside-avoid">
-               <h3 className="text-xl font-bold text-slate-800 mb-4 border-b border-blue-100 pb-2 uppercase tracking-wide">{plan.secrets.title}</h3>
-               <div className="prose prose-sm max-w-none">
-                  {plan.secrets.content}
-               </div>
-            </div>
-            
-            {index === 0 && <div style={{ pageBreakAfter: 'always' }}></div>}
           </div>
         ))}
       </div>
