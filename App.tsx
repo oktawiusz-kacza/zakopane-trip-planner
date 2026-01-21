@@ -30,7 +30,7 @@ const App = () => {
   const handleDownload = () => {
     // Bezpośrednie pobieranie pliku PDF z projektu
     const link = document.createElement('a');
-    link.href = './Plan Wyjazdu Zakopane.pdf';
+    link.href = 'https://drive.google.com/file/d/1w_eZiueONxEyAGeeM-hhQ_dsoOH45wL8/view?usp=sharing';
     link.download = 'Plan Wyjazdu Zakopane.pdf';
     document.body.appendChild(link);
     link.click();
